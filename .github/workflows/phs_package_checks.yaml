@@ -14,8 +14,6 @@ permissions:
 jobs:
   PHS-checks:
     uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks.yaml@split-document-and-style
-    with:
-      lint: true
     permissions: 
       contents: write
       pull-requests: write
