@@ -1,0 +1,23 @@
+name: PHS Internal Package Checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks_internal.yaml@v3.3.0
+    with:
+      style: air
+      lint: true
+      lint_changed_files_only: true
+      lint_error_on_lint: false
+      run_tests: true
+      limit_parallel: false
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    secrets: inherit
