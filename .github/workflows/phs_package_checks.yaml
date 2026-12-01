@@ -1,20 +1,21 @@
+name: PHS Package Checks
+
 on:
   push:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
 
-name: phs_package_checks.yaml
-
-permissions: 
-  contents: read
-  pull-requests: read
-  statuses: read
-
 jobs:
-  PHS-checks:
-    uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks.yaml@v2.0.0
-    permissions: 
+  checks:
+    uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks.yaml@v3.3.0
+    with:
+      style: air
+      lint: true
+      lint_changed_files_only: true
+      lint_error_on_lint: false
+      limit_parallel: false
+    permissions:
       contents: write
       pull-requests: write
       statuses: write
